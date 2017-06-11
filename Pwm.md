@@ -7,6 +7,5 @@ WS2812Bコントローラの[データシート](https://cdn-shop.adafruit.com/d
 LEDテープに送る必要がある。
 例えば2進数 10110100 を送りたい場合は，以下のグラフのような波形をLEDテープに向けて出力すればよい。
 
-<img src="pwm/pwm.svg" width="600" />
-
+<img src="https://raw.github.com/wiki/kut-tktlab/serial-led-pi/pwm/pwm.png" width="600" />
 
