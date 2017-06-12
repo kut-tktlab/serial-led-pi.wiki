@@ -32,7 +32,7 @@ LEDテープに送る必要がある。
 
 ### FIFO
 
-そこで，PWM装置のFIFO機能を使う。BCM2835 ARM Peripheralsマニュアル p.138 にあるように，PWM装置は数ワード分の**FIFO** (先入れ先出し, 待ち行列) を持っている。
+そこで，PWM装置のFIFO機能を使う。[BCM2835 ARM Peripheralsマニュアル](https://www.raspberrypi.org/app/uploads/2012/02/BCM2835-ARM-Peripherals.pdf) p.138 にあるように，PWM装置は数ワード分の**FIFO** (先入れ先出し, 待ち行列) を持っている。
 FIFO機能をオンに設定し，1周期ごとのHigh出力時間をこのFIFOに入れておけば，PWM装置が1周期ごとに順番に読み出してくれる。
 FIFOが空になったりあふれたりしないようにだけ気をつければ，それ以上細かいタイミングは気にしなくてよい。
 
@@ -54,10 +54,9 @@ FIFOによって少しの遅れは吸収されるが，それでも
 
 ### DMA
 
-そこでDMA (Direct Memory Access) を使う。
+そこでDMA (Direct Memory Access) を使う。<!--
 Peripheralsマニュアルのp.138の図ではPWM装置のFIFOの入り口にdmaと書かれているが，
-これはDMAを使ってFIFOにデータを送り込めることを表している。
-
+これはDMAを使ってFIFOにデータを送り込めることを表している。-->
 DMAは，周辺装置が直接メモリから読み出し / メモリに書き込みする機能のことだ。
 ストレージの読み書きやディスプレイへの出力など，いろいろなところでDMAは使われている。
 プログラムを書いてCPUに「1ワード読み出し → 周辺装置に書き込み → 1ワード読み出し → 周辺装置に書き込み → …」という仕事をさせなくても，周辺装置が勝手にメモリにアクセスしてくれるわけだ。
@@ -89,7 +88,7 @@ BCM2835の場合はさらに ARM CPUから見た物理アドレスと周辺装�
 
 ### Mailbox
 
-今回はRaspberry Piのハードウェアがもつ [Mailbox](https://github.com/raspberrypi/firmware/wiki/Mailboxes) という機能を使う。
+今回は [Mailbox](https://github.com/raspberrypi/firmware/wiki/Mailboxes) というハードウェア機能を使う。
 これは，ARM CPU から VideoCore というGPU (Graphics Processing Unit) に対してメッセージを送るための仕組みだ。
 
 この仕組みを使ってVideoCoreにOS管理外のメモリの確保を依頼する，という方法で，DMAに使うメモリを確保する。
