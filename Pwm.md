@@ -134,4 +134,5 @@ DMAを使ってもよいし使わなくてもよい (シリアルLEDテープの
 (defaultモード, balancedモードなどと呼ばれる) に設定した方がよい。
 
 下図は，PWM周期 (range) が10のときに，High出力時間 3, 4, 5 を順に与えたときの出力波形を表している。
-<img src="pwm/pwm-modes.png" width="500" />
+
+<img src="https://raw.github.com/wiki/kut-tktlab/serial-led-pi/pwm/pwm-modes.png" width="500" />
