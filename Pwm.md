@@ -39,10 +39,10 @@ FIFOが空になったりあふれたりしないようにだけ気をつけれ�
 FIFOにデータを書き込むプログラムは例えば下記のようになる。
 
 ```c
-void pwmWriteFifo(unsigned int byte)
+void pwmWriteFifo(unsigned int word)
 {
   while (FIFOがfull) {} // 何もせず待つ
-  FIFOに書き込む
+  FIFOにwordを書き込む
 }
 ```
 
